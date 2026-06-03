@@ -152,6 +152,10 @@ public enum CustomMessageType : String, Decodable {
     case like = "like"
     case friend = "friend"
     case system = "system"
+    case hint = "hint"
+    case eventInvite = "eventinvite"
+    case eventInviteMessage = "eventinvitemessage"
+    case text = "text"
     case unknown = "unknown"  // Default case for unsupported or missing types
     
     init(from string: String?) {

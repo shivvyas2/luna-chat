@@ -173,7 +173,9 @@ public struct Message: Identifiable, Hashable {
                            venueTime: venueTime,
                            venuePrice: venuePrice,
                            AIdescription: AIdescription,
-                           videoUrl: videoUrl
+                           videoUrl: videoUrl,
+                           eventInviteId: draft.eventInviteId,
+                           externalBookingUrl: draft.externalBookingUrl
             )
         }
 }

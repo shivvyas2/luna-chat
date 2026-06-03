@@ -20,8 +20,10 @@ public struct DraftMessage {
     public let attendanceGroupId: String?
     public let reelData : ReelModel?
     public let category : String?
+    public let eventInviteId : String?
+    public let externalBookingUrl : String?
 
-    public init(id: String? = nil, 
+    public init(id: String? = nil,
                 text: String,
                 medias: [Media],
                 recording: Recording?,
@@ -34,7 +36,9 @@ public struct DraftMessage {
                 receiverId: String? = nil,
                 isGroupInvite: Bool = false,
                 attendanceGroupId: String? = nil,
-                category: String? = nil) {
+                category: String? = nil,
+                eventInviteId: String? = nil,
+                externalBookingUrl: String? = nil) {
         self.id = id
         self.text = text
         self.medias = medias
@@ -49,5 +53,7 @@ public struct DraftMessage {
         self.isGroupInvite = isGroupInvite
         self.attendanceGroupId = attendanceGroupId
         self.category = category
+        self.eventInviteId = eventInviteId
+        self.externalBookingUrl = externalBookingUrl
     }
 }
