@@ -66,7 +66,14 @@ public struct Message: Identifiable, Hashable {
     public let venuePrice : String?
     public let AIdescription : String?
     public let videoUrl : String?
-    
+
+    // booking details
+    public let eventInviteId : String?
+    public let bookingType : String?
+    public let partnerApprovalStatus : String?
+    public let externalBookingUrl : String?
+    public let ticketUrl : String?
+
 
 
     public init(id: String,
@@ -87,8 +94,14 @@ public struct Message: Identifiable, Hashable {
                 venueTime : String? = nil,
                 venuePrice : String? = nil,
                 AIdescription : String? = nil,
-                videoUrl : String? = nil
-    
+                videoUrl : String? = nil,
+
+                eventInviteId : String? = nil,
+                bookingType : String? = nil,
+                partnerApprovalStatus : String? = nil,
+                externalBookingUrl : String? = nil,
+                ticketUrl : String? = nil
+
     ) {
         self.id = id
         self.user = user
@@ -110,6 +123,12 @@ public struct Message: Identifiable, Hashable {
         self.venuePrice = venuePrice
         self.AIdescription = AIdescription
         self.videoUrl = videoUrl
+
+        self.eventInviteId = eventInviteId
+        self.bookingType = bookingType
+        self.partnerApprovalStatus = partnerApprovalStatus
+        self.externalBookingUrl = externalBookingUrl
+        self.ticketUrl = ticketUrl
     }
 
     public static func makeMessage(
