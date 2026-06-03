@@ -175,7 +175,10 @@ public struct Message: Identifiable, Hashable {
                            AIdescription: AIdescription,
                            videoUrl: videoUrl,
                            eventInviteId: draft.eventInviteId,
-                           externalBookingUrl: draft.externalBookingUrl
+                           bookingType: draft.bookingType,
+                           partnerApprovalStatus: draft.partnerApprovalStatus,
+                           externalBookingUrl: draft.externalBookingUrl,
+                           ticketUrl: draft.ticketUrl
             )
         }
 }

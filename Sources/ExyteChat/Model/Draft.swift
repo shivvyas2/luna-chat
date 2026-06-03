@@ -22,6 +22,9 @@ public struct DraftMessage {
     public let category : String?
     public let eventInviteId : String?
     public let externalBookingUrl : String?
+    public let bookingType : String?
+    public let partnerApprovalStatus : String?
+    public let ticketUrl : String?
 
     public init(id: String? = nil,
                 text: String,
@@ -38,7 +41,10 @@ public struct DraftMessage {
                 attendanceGroupId: String? = nil,
                 category: String? = nil,
                 eventInviteId: String? = nil,
-                externalBookingUrl: String? = nil) {
+                externalBookingUrl: String? = nil,
+                bookingType: String? = nil,
+                partnerApprovalStatus: String? = nil,
+                ticketUrl: String? = nil) {
         self.id = id
         self.text = text
         self.medias = medias
@@ -55,5 +61,8 @@ public struct DraftMessage {
         self.category = category
         self.eventInviteId = eventInviteId
         self.externalBookingUrl = externalBookingUrl
+        self.bookingType = bookingType
+        self.partnerApprovalStatus = partnerApprovalStatus
+        self.ticketUrl = ticketUrl
     }
 }
