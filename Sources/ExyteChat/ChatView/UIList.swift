@@ -114,6 +114,33 @@ struct UIList<MessageContent: View, InputView: View>: UIViewRepresentable {
                 return
             }
 
+            // Drastic / wholesale change (e.g. switching conversations or a full
+            // reload): the incremental batch-update diff below is only safe for
+            // incremental edits. When most of the previous rows are gone, its
+            // intermediate `appliedDeletes` state and the operation section
+            // indices drift out of sync and UIKit aborts with "Invalid batch
+            // updates detected". Fall back to a plain reload — correct and
+            // crash-free for a full replacement. Normal incremental adds keep
+            // their diffed animations.
+            let prevRowIDs = Set(context.coordinator.sections.flatMap { $0.rows.map { $0.id } })
+            let newRowIDs  = Set(sections.flatMap { $0.rows.map { $0.id } })
+            let survivingRowCount = prevRowIDs.intersection(newRowIDs).count
+            let isDrasticChange = context.coordinator.sections.count != sections.count
+                && (prevRowIDs.isEmpty || survivingRowCount * 2 < prevRowIDs.count)
+            if isDrasticChange {
+                DispatchQueue.main.async {
+                    context.coordinator.sections = sections
+                    tableView.reloadData()
+                    if !isScrollEnabled {
+                        DispatchQueue.main.async {
+                            tableContentHeight = tableView.contentSize.height
+                        }
+                    }
+                    updateSemaphore.signal()
+                }
+                return
+            }
+
             if let lastSection = sections.last {
                 context.coordinator.paginationTargetIndexPath = IndexPath(row: lastSection.rows.count - 1, section: sections.count - 1)
             }
@@ -353,12 +380,15 @@ struct UIList<MessageContent: View, InputView: View>: UIViewRepresentable {
     }
 
     func swapsContain(swaps: [Operation], section: Int, index: Int) -> Bool {
-        swaps.filter {
-            if case let .swap(section, rowFrom, rowTo) = $0 {
-                return section == section && (rowFrom == index || rowTo == index)
+        swaps.contains {
+            // `opSection` must not shadow the `section` parameter — otherwise the
+            // comparison below is `section == section` (always true) and the
+            // per-section filter is silently disabled.
+            if case let .swap(opSection, rowFrom, rowTo) = $0 {
+                return opSection == section && (rowFrom == index || rowTo == index)
             }
             return false
-        }.count > 0
+        }
     }
 
     // MARK: - Coordinator
